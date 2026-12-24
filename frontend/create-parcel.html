@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Book a parcel | Shipora</title><link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="css/style.css" rel="stylesheet"><link href="css/dashboard.css" rel="stylesheet"><link href="css/responsive.css" rel="stylesheet"></head>
+<body data-page="create-parcel"><div id="app-shell"></div><main class="app-content"><div class="content-wrap narrow-content">
+  <div class="page-heading"><div><span class="eyebrow">NEW BOOKING</span><h1>Book a parcel</h1><p class="text-secondary">Add sender and recipient details to arrange your delivery.</p></div><a href="dashboard.html" class="btn btn-light"><i class="bi bi-arrow-left me-2"></i>Back to parcels</a></div>
+  <form id="create-parcel-form" class="panel form-panel" novalidate>
+    <div id="form-alert"></div>
+
+    <div class="form-section"><div class="form-section-title"><span class="section-icon"><i class="bi bi-send"></i></span><div><h2>Sender details</h2><p>Where should the parcel be picked up?</p></div></div>
+      <div class="row g-3"><div class="col-md-6"><label class="form-label" for="senderName">Sender name</label><input class="form-control" id="senderName" name="senderName" required><div class="invalid-feedback"></div></div><div class="col-md-6"><label class="form-label" for="senderPhone">Sender phone</label><input class="form-control" id="senderPhone" name="senderPhone" type="tel" inputmode="tel" required><div class="invalid-feedback"></div></div><div class="col-12"><label class="form-label" for="senderAddress">Pickup address</label><textarea class="form-control" id="senderAddress" name="senderAddress" rows="2" required></textarea><div class="invalid-feedback"></div></div></div>
+    </div>
+
+    <div class="form-section"><div class="form-section-title"><span class="section-icon"><i class="bi bi-geo-alt"></i></span><div><h2>Recipient details</h2><p>Who will receive this delivery?</p></div></div>
+      <div class="row g-3"><div class="col-md-6"><label class="form-label" for="recipientName">Recipient name</label><input class="form-control" id="recipientName" name="recipientName" required><div class="invalid-feedback"></div></div><div class="col-md-6"><label class="form-label" for="recipientPhone">Recipient phone</label><input class="form-control" id="recipientPhone" name="recipientPhone" type="tel" inputmode="tel" required><div class="invalid-feedback"></div></div><div class="col-12"><label class="form-label" for="recipientAddress">Delivery address</label><textarea class="form-control" id="recipientAddress" name="recipientAddress" rows="2" required></textarea><div class="invalid-feedback"></div></div><div class="col-md-4"><label class="form-label" for="weightKg">Parcel weight (kg)</label><div class="input-group"><input class="form-control" id="weightKg" name="weightKg" type="number" step="0.001" min="0.001" required><span class="input-group-text">kg</span><div class="invalid-feedback"></div></div></div></div>
+    </div>
+
+    <div class="d-flex justify-content-end pt-3"><button class="btn btn-primary btn-lg" type="submit"><span class="button-label"><i class="bi bi-box-seam me-2"></i>Confirm booking</span></button></div>
+  </form>
+
+</div></main><div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3"></div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="js/config.js"></script><script src="js/utils.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/validation.js"></script><script src="js/parcel.js"></script>
+</body></html>

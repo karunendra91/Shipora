@@ -1,0 +1,27 @@
+.auth-page { min-height: 100vh; background: #fff; }
+.auth-layout { display: grid; min-height: 100vh; grid-template-columns: minmax(330px, .92fr) 1.08fr; }
+.auth-aside { position: relative; display: flex; min-height: 100%; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 38px clamp(32px, 5vw, 78px); background: var(--zp-navy); color: #fff; }
+.auth-aside::before, .auth-aside::after { position: absolute; width: 360px; height: 360px; border: 1px solid #ffffff12; border-radius: 50%; content: ''; pointer-events: none; }
+.auth-aside::before { right: -180px; bottom: -180px; }
+.auth-aside::after { right: -125px; bottom: -125px; }
+.auth-pitch { z-index: 1; max-width: 455px; margin: auto 0; padding: 48px 0 80px; }
+.auth-pitch .eyebrow { color: #ff9a6d; }
+.auth-pitch h1 { margin: 0 0 17px; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -.06em; }
+.auth-pitch p { max-width: 365px; color: #b6c3ca; font-size: 1.05rem; line-height: 1.7; }
+.aside-foot { z-index: 1; margin: 0; color: #9aabb5; font-size: .82rem; }
+.route-illustration { position: relative; height: 120px; max-width: 390px; margin-top: 48px; }
+.route-line { position: absolute; top: 49px; right: 41px; left: 22px; height: 2px; border-top: 2px dashed #8295a1; }
+.route-pin, .route-box, .route-destination { position: absolute; top: 29px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #ffffff15; color: #fff; font-size: 1.12rem; }
+.route-pin { left: 0; color: #ff9a6d; }
+.route-box { left: calc(50% - 21px); background: var(--zp-primary); }
+.route-destination { right: 0; }
+.auth-main { display: flex; min-height: 100vh; flex-direction: column; justify-content: center; padding: 48px clamp(30px, 8vw, 120px); }
+.auth-card { width: 100%; max-width: 430px; margin: auto; }
+.auth-card h2 { margin: 0 0 .5rem; font-size: 1.75rem; font-weight: 800; letter-spacing: -.04em; }
+.auth-card .btn-lg { min-height: 48px; font-size: .96rem; }
+.auth-switch { margin: 25px 0 0; color: var(--zp-muted); text-align: center; }
+.auth-switch a { margin-left: 4px; font-weight: 700; }
+.auth-footer { padding-top: 25px; color: #98a4ad; font-size: .78rem; text-align: center; }
+.brand-mobile { display: none; margin-bottom: 36px; }
+.password-toggle { border-color: #dfe5e9; border-radius: 0 8px 8px 0; }
+.password-toggle:hover { background: #f5f7f9; }
