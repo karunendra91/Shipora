@@ -2,6 +2,8 @@
 
 A static, responsive parcel delivery frontend for the Spring Boot API. It uses HTML5, CSS3, Bootstrap 5, Bootstrap Icons, and vanilla JavaScript.
 
+Page layouts adapt from 320px mobile screens through desktop widths. Workspace navigation becomes a touch-friendly menu on tablets and smaller screens, while data tables remain horizontally scrollable when their columns need more room.
+
 ## Run
 
 1. Start the Spring Boot backend on `http://localhost:1010`.

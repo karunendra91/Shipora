@@ -64,3 +64,13 @@
 .page-item.disabled .page-link { color: #aab4bb; }
 .operations-actions { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
 .role-badge { background: #fff0e9; color: var(--zp-primary-dark); }
+.content-wrap, .page-heading, .panel { min-width: 0; }
+.table-responsive { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.table-responsive > .table { min-width: 640px; }
+
+@media (max-width: 575.98px) {
+  .modal-dialog { width: auto; margin: .5rem; }
+  .modal-content { max-height: calc(100vh - 1rem); }
+  .modal-body { overflow-y: auto; }
+  .modal-footer > * { flex: 1 1 auto; }
+}

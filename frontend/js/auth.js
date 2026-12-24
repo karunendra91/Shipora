@@ -81,14 +81,29 @@
       const current = page === item[0].replace('.html', '') || (page === 'admin-operations' && item[0] === 'admin-operations.html') || (page === 'operations' && item[0] === 'operations.html');
       return '<a class="sidebar-link' + (current ? ' active' : '') + '" href="' + item[0] + '"><i class="bi ' + item[1] + '"></i><span>' + item[2] + '</span></a>';
     }).join('');
-    root.innerHTML = '<aside class="app-shell"><div class="sidebar-inner"><div class="sidebar-brand"><a class="brand brand-light" href="' + landingPage(role) + '"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span> Shipora</a></div><div class="sidebar-label">WORKSPACE</div><nav class="sidebar-nav">' + nav + '</nav><button id="mobile-nav-toggle" class="mobile-nav-toggle d-md-none" type="button" aria-label="Toggle navigation" aria-expanded="false"><i class="bi bi-list"></i></button><div id="mobile-nav-menu" class="mobile-nav-menu d-md-none"><nav class="sidebar-nav">' + nav + '</nav><div class="sidebar-bottom"><button class="sidebar-logout" data-logout><i class="bi bi-box-arrow-right"></i>Sign out</button></div></div><div class="sidebar-bottom"><div class="user-chip"><span class="user-avatar">' + ZipParcelUtils.escapeHtml(ZipParcelUtils.initials(name)) + '</span><span class="user-meta"><strong>' + ZipParcelUtils.escapeHtml(name) + '</strong><small>' + ZipParcelUtils.escapeHtml(role.replace(/_/g, ' ')) + '</small></span></div><button class="sidebar-logout" data-logout><i class="bi bi-box-arrow-right"></i>Sign out</button></div></div></aside>';
+    root.innerHTML = '<aside class="app-shell"><div class="sidebar-inner"><div class="sidebar-brand"><a class="brand brand-light" href="' + landingPage(role) + '"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span> Shipora</a></div><div class="sidebar-label">WORKSPACE</div><nav class="sidebar-nav">' + nav + '</nav><button id="mobile-nav-toggle" class="mobile-nav-toggle d-lg-none" type="button" aria-label="Toggle navigation" aria-controls="mobile-nav-menu" aria-expanded="false"><i class="bi bi-list"></i></button><div id="mobile-nav-menu" class="mobile-nav-menu d-lg-none"><nav class="sidebar-nav" aria-label="Workspace navigation">' + nav + '</nav><div class="sidebar-bottom"><button class="sidebar-logout" data-logout><i class="bi bi-box-arrow-right"></i>Sign out</button></div></div><div class="sidebar-bottom"><div class="user-chip"><span class="user-avatar">' + ZipParcelUtils.escapeHtml(ZipParcelUtils.initials(name)) + '</span><span class="user-meta"><strong>' + ZipParcelUtils.escapeHtml(name) + '</strong><small>' + ZipParcelUtils.escapeHtml(role.replace(/_/g, ' ')) + '</small></span></div><button class="sidebar-logout" data-logout><i class="bi bi-box-arrow-right"></i>Sign out</button></div></div></aside>';
     root.querySelectorAll('[data-logout]').forEach(function (button) { button.addEventListener('click', logout); });
     const toggle = document.getElementById('mobile-nav-toggle');
+    const menu = document.getElementById('mobile-nav-menu');
+    function closeMobileNav() {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '<i class="bi bi-list"></i>';
+    }
     toggle.addEventListener('click', function () {
-      const menu = document.getElementById('mobile-nav-menu');
       const open = menu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
       toggle.innerHTML = '<i class="bi ' + (open ? 'bi-x-lg' : 'bi-list') + '"></i>';
+    });
+    menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMobileNav); });
+    document.addEventListener('click', function (event) {
+      if (menu.classList.contains('open') && !root.contains(event.target)) closeMobileNav();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.classList.contains('open')) {
+        closeMobileNav();
+        toggle.focus();
+      }
     });
   }
 

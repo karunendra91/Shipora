@@ -10,7 +10,7 @@
 </head>
 <body>
   <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
-    <div class="container"><a class="navbar-brand brand" href="index.html"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span>Shipora</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#public-nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="container"><a class="navbar-brand brand" href="index.html"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span>Shipora</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#public-nav" aria-controls="public-nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
       <div id="public-nav" class="collapse navbar-collapse"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2"><a class="nav-link" href="#services">Services</a><a class="nav-link" href="#how-it-works">How it works</a><a class="nav-link" href="tracking.html">Track parcel</a><a class="btn btn-light ms-lg-2" href="login.html">Sign in</a><a class="btn btn-primary" href="register.html">Create account</a></div></div>
     </div>
   </nav>
@@ -24,6 +24,9 @@
   <footer class="border-top py-4"><div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 text-secondary small"><span>© <span data-year></span> Shipora</span><a href="login.html">Account access</a></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/config.js"></script><script src="js/utils.js"></script><script src="js/api.js"></script>
-  <script>document.getElementById('hero-track').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hero-tracking').value.trim();if(v)location.href='tracking.html?tracking='+encodeURIComponent(v);});</script>
+  <script>
+    document.getElementById('hero-track').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hero-tracking').value.trim();if(v)location.href='tracking.html?tracking='+encodeURIComponent(v);});
+    document.querySelectorAll('#public-nav a').forEach(function(link){link.addEventListener('click',function(){if(window.matchMedia('(max-width: 991.98px)').matches){bootstrap.Collapse.getOrCreateInstance(document.getElementById('public-nav')).hide();}});});
+  </script>
 </body></html>
 
