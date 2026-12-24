@@ -88,16 +88,16 @@
     function closeMobileNav() {
       menu.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.innerHTML = '<i class="bi bi-list"></i>';
+      toggle.querySelector('i').className = 'bi bi-list';
     }
     toggle.addEventListener('click', function () {
       const open = menu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.innerHTML = '<i class="bi ' + (open ? 'bi-x-lg' : 'bi-list') + '"></i>';
+      toggle.querySelector('i').className = 'bi ' + (open ? 'bi-x-lg' : 'bi-list');
     });
     menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMobileNav); });
     document.addEventListener('click', function (event) {
-      if (menu.classList.contains('open') && !root.contains(event.target)) closeMobileNav();
+      if (menu.classList.contains('open') && !menu.contains(event.target) && !toggle.contains(event.target)) closeMobileNav();
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && menu.classList.contains('open')) {

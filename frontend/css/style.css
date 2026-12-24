@@ -16,7 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 img, svg, video, canvas { max-width: 100%; }
 body { margin: 0; color: var(--zp-ink); background: var(--zp-bg); font-family: 'DM Sans', sans-serif; font-size: 15px; }
 h1, h2, h3, h4, .brand { font-family: 'Manrope', sans-serif; }
@@ -87,6 +87,10 @@ textarea.form-control { min-height: auto; }
   #hero-track { flex-direction: column; }
   #hero-track .form-control, #hero-track .btn { width: 100%; min-height: 48px; }
   .not-found-page { padding: 18px; }
+}
+
+@media (max-width: 767.98px) {
+  .row.g-5 { --bs-gutter-x: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

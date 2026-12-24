@@ -20,6 +20,8 @@
 @media (max-width: 767.98px) {
   .page-heading { flex-direction: column; }
   .page-heading > .btn { align-self: stretch; }
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 40px; }
 }
 
 @media (max-width: 575.98px) {
@@ -52,6 +54,7 @@
   .lookup-form { padding: 16px; }
   .lookup-form .row > [class*="col-"] { width: 100%; }
   .lookup-form .btn { width: 100%; }
+  #operations-search > [class*="col-"] { width: 100%; }
   .pagination { justify-content: center; }
   .pagination .page-link { padding: .35rem .5rem; }
   .toast-container { right: 0 !important; left: 0 !important; margin: 0 auto; padding: 12px !important; }
