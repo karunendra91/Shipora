@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shipora parcel update</title></head>
+<body style="margin:0;background:#f2f6fb;font-family:Arial,Helvetica,sans-serif;color:#173b63;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f6fb;padding:24px 10px;"><tr><td align="center">
+    <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#fff;border-radius:12px;overflow:hidden;">
+      <tr><td style="background:#173b63;padding:24px 30px;color:#fff;font-size:24px;font-weight:700;">Shipora <span style="font-size:13px;font-weight:400;">· Parcel delivery</span></td></tr>
+      <tr><td style="padding:30px;">
+        <h1 style="margin:0 0 12px;font-size:24px;">Your parcel is in transit</h1>
+        <p style="margin:0 0 22px;color:#526174;line-height:1.6;">Hello {{CUSTOMER_NAME}}, {{STATUS_MESSAGE}}</p>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef6ff;border-radius:9px;margin-bottom:22px;"><tr><td style="padding:18px 20px;">
+          <div style="font-size:11px;letter-spacing:1px;color:#526174;">TRACKING NUMBER</div><div style="margin-top:5px;font-size:22px;font-weight:700;letter-spacing:1px;color:#173b63;overflow-wrap:anywhere;">{{TRACKING_NUMBER}}</div>
+          <div style="display:inline-block;margin-top:12px;padding:6px 11px;background:#dcecff;border-radius:20px;color:#174b85;font-size:12px;font-weight:700;">{{STATUS}}</div>
+        </td></tr></table>
+        <h2 style="font-size:16px;margin:0 0 8px;">Parcel journey</h2>{{TIMELINE}}
+        <h2 style="font-size:16px;margin:22px 0 8px;">{{DETAILS_LABEL}}</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0">{{EVENT_DETAILS}}</table>
+        <h2 style="font-size:16px;margin:22px 0 8px;">Parcel details</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0">{{PARCEL_DETAILS}}</table>
+        <table role="presentation" cellspacing="0" cellpadding="0" style="margin:26px auto 8px;"><tr><td align="center" style="background:#2563eb;border-radius:7px;"><a href="{{TRACKING_URL}}" style="display:inline-block;padding:13px 25px;color:#fff;text-decoration:none;font-weight:700;">Track Parcel</a></td></tr></table>
+        <p style="margin:24px 0 0;color:#526174;font-size:13px;line-height:1.6;">Need help with your delivery? Contact Shipora Customer Support.</p>
+      </td></tr>
+      <tr><td style="background:#f7f9fc;padding:18px 30px;color:#64748b;font-size:12px;">Shipora · Parcel delivery made simple</td></tr>
+    </table>
+  </td></tr></table>
+</body>
+</html>

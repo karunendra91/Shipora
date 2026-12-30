@@ -177,6 +177,19 @@
     const form = document.getElementById('register-form');
     if (!form) return;
     if (session()) { window.location.replace(landingPage(session().user.role)); return; }
+    const password = form.elements.password;
+    const existingToggle = password && password.previousElementSibling;
+    const toggleHost = password && password.parentElement;
+    if (password && toggleHost && !toggleHost.querySelector('.password-toggle')) {
+      password.insertAdjacentHTML('afterend', '<button class="btn btn-outline-secondary password-toggle" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button>');
+      const toggle = toggleHost.querySelector('.password-toggle');
+      toggle.addEventListener('click', function () {
+        const show = password.type === 'password';
+        password.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        toggle.innerHTML = '<i class="bi ' + (show ? 'bi-eye-slash' : 'bi-eye') + '"></i>';
+      });
+    }
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       if (!ZipParcelValidation.validateForm(form)) return;

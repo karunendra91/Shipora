@@ -122,13 +122,13 @@
       ? response.message
       : '';
     if (response && typeof response === 'object' && response.emailSent === true) {
-      showToast(message || (isBooking
-        ? 'The parcel booking and confirmation email succeeded.'
-        : 'The parcel status was updated and the customer email was sent.'), 'success', title);
+      showToast(isBooking
+        ? 'Parcel booked successfully! A confirmation email has been sent to your registered email address.'
+        : (message || 'The parcel status was updated and the customer email was sent.'), 'success', title);
     } else if (response && typeof response === 'object' && response.emailSent === false) {
-      showToast(message || (isBooking
-        ? 'The parcel was booked successfully, but the confirmation email could not be sent.'
-        : 'The parcel status was updated, but the customer email could not be sent.'),
+      showToast(isBooking
+        ? 'Your parcel has been booked successfully, but we could not send the confirmation email.'
+        : (message || 'The parcel status was updated, but the customer email could not be sent.'),
       'warning', isBooking
         ? 'Booking succeeded, but email was not sent'
         : 'Status updated, but email was not sent');

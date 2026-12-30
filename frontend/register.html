@@ -25,12 +25,12 @@
       <div class="auth-card">
         <a class="brand brand-mobile" href="index.html"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span> Shipora</a>
         <span class="eyebrow">GET STARTED</span><h2>Create your account</h2>
-        <p class="text-secondary mb-4">Join Shipora as a customer or administrator.</p>
+        <p class="text-secondary mb-4">Join Shipora and start managing your parcels.</p>
         <div id="page-alert"></div>
         <form id="register-form" novalidate>
           <div class="mb-3"><label for="name" class="form-label">Full name</label><input id="name" name="name" class="form-control" autocomplete="name" required><div class="invalid-feedback"></div></div>
           <div class="mb-3"><label for="email" class="form-label">Email address</label><input id="email" name="email" type="email" class="form-control" autocomplete="email" required><div class="invalid-feedback"></div></div>
-          <div class="mb-3"><label for="password" class="form-label">Password</label><input id="password" name="password" type="password" class="form-control" autocomplete="new-password" minlength="8" required><div class="form-text">Use at least 8 characters.</div><div class="invalid-feedback"></div></div>
+          <div class="mb-3"><label for="password" class="form-label">Password</label><div class="input-group"><input id="password" name="password" type="password" class="form-control" autocomplete="new-password" minlength="8" required><button class="btn btn-outline-secondary password-toggle" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button><div class="invalid-feedback"></div></div><div class="form-text">Use at least 8 characters.</div></div>
           <div class="mb-4"><label for="role" class="form-label">I’m joining as</label><select id="role" name="role" class="form-select" required><option value="CUSTOMER">Customer</option><option value="ADMIN">Administrator</option></select><div class="invalid-feedback"></div></div>
           <button class="btn btn-primary w-100 btn-lg" type="submit"><span class="button-label">Create account</span></button>
         </form>

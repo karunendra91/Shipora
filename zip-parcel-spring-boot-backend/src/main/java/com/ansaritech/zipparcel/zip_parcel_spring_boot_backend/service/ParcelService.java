@@ -13,7 +13,9 @@ import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import com.ansaritech.zipparcel.zip_parcel_spring_boot_backend.entity.UserRole;
@@ -32,56 +34,92 @@ public class ParcelService {
     private final ParcelRepository parcelRepository;
     private final UserRepository userRepository;
     private final ParcelEmailService parcelEmailService;
+    private final TransactionTemplate transactionTemplate;
 
-    public ParcelService(ParcelRepository parcelRepository, UserRepository userRepository, ParcelEmailService parcelEmailService) {
+    public ParcelService(
+            ParcelRepository parcelRepository,
+            UserRepository userRepository,
+            ParcelEmailService parcelEmailService,
+            PlatformTransactionManager transactionManager
+    ) {
         this.parcelRepository = parcelRepository;
         this.userRepository = userRepository;
         this.parcelEmailService = parcelEmailService;
+        this.transactionTemplate = new TransactionTemplate(transactionManager);
     }
 
-    @Transactional
     public ParcelResponse createParcel(CreateParcelRequest request, String userEmail) {
-        AppUser creator = userRepository.findByEmail(userEmail)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authenticated user was not found"));
-        Parcel parcel = new Parcel(
-                generateTrackingNumber(),
-                request.senderName().trim(),
-                request.senderPhone().trim(),
-                request.senderAddress().trim(),
-                request.recipientName().trim(),
-                request.recipientPhone().trim(),
-                request.recipientAddress().trim(),
-                request.weightKg()
-        );
-        parcel.setCreatedBy(creator);
-        Parcel saved = parcelRepository.save(parcel);
-        boolean emailSent = parcelEmailService.sendBookingEmail(saved, creator);
+        ParcelAndCustomer result = transactionTemplate.execute(transactionStatus -> {
+            AppUser creator = userRepository.findByEmail(userEmail)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authenticated user was not found"));
+            Parcel parcel = new Parcel(
+                    generateTrackingNumber(),
+                    request.senderName().trim(),
+                    request.senderPhone().trim(),
+                    request.senderAddress().trim(),
+                    request.recipientName().trim(),
+                    request.recipientPhone().trim(),
+                    request.recipientAddress().trim(),
+                    request.weightKg()
+            );
+            parcel.setCreatedBy(creator);
+            return new ParcelAndCustomer(
+                    parcelRepository.saveAndFlush(parcel),
+                    creator.getName(),
+                    creator.getEmail(),
+                    null
+            );
+        });
+        if (result == null) {
+            throw new IllegalStateException("Parcel creation transaction returned no result");
+        }
+        Parcel saved = result.parcel();
+        boolean emailSent = parcelEmailService.sendBookingEmail(saved, result.customerName(), result.customerEmail());
         return toResponse(saved, emailSent, emailSent
-                ? "Parcel booked and confirmation email sent to " + creator.getEmail()
-                : "Parcel booked, but confirmation email could not be sent. Check mail configuration.");
+                ? "Parcel booked successfully and the confirmation email was sent."
+                : "Parcel booked successfully, but the confirmation email could not be sent.");
     }
 
-    @Transactional
     public ParcelResponse updateStatus(Long parcelId, UpdateParcelStatusRequest request, String userEmail, boolean admin) {
-        Parcel parcel = parcelRepository.findById(parcelId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Parcel not found"));
-        if (!admin && (parcel.getAssignedAgent() == null || !parcel.getAssignedAgent().getEmail().equals(userEmail))) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Delivery agents can update only their assigned parcels");
-        }
-        if (!ALLOWED_STATUS_CHANGES.get(parcel.getStatus()).contains(request.status())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Parcel status cannot change from " + parcel.getStatus() + " to " + request.status()
+        ParcelAndCustomer result = transactionTemplate.execute(transactionStatus -> {
+            Parcel parcel = parcelRepository.findByIdForUpdate(parcelId)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Parcel not found"));
+            if (!admin && (parcel.getAssignedAgent() == null || !parcel.getAssignedAgent().getEmail().equals(userEmail))) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Delivery agents can update only their assigned parcels");
+            }
+            Parcel.ParcelStatus previousStatus = parcel.getStatus();
+            if (!ALLOWED_STATUS_CHANGES.get(previousStatus).contains(request.status())) {
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Parcel status cannot change from " + previousStatus + " to " + request.status()
+                );
+            }
+            parcel.setStatus(request.status());
+            Parcel saved = parcelRepository.saveAndFlush(parcel);
+            AppUser customer = saved.getCreatedBy();
+            return new ParcelAndCustomer(
+                    saved,
+                    customer == null ? null : customer.getName(),
+                    customer == null ? null : customer.getEmail(),
+                    previousStatus
             );
+        });
+        if (result == null) {
+            throw new IllegalStateException("Parcel status transaction returned no result");
         }
-        parcel.setStatus(request.status());
-        Parcel saved = parcelRepository.save(parcel);
-        AppUser customer = saved.getCreatedBy();
-        boolean emailSent = customer != null && parcelEmailService.sendStatusEmail(saved, customer);
-        return toResponse(saved, emailSent, emailSent
-                ? "Parcel status updated and email sent to " + customer.getEmail()
+        boolean emailSent = parcelEmailService.sendStatusEmail(
+                result.parcel(), result.customerName(), result.customerEmail(), result.previousStatus());
+        return toResponse(result.parcel(), emailSent, emailSent
+                ? "Parcel status updated successfully and the customer notification was sent."
                 : "Parcel status updated, but notification email could not be sent.");
     }
+
+    private record ParcelAndCustomer(
+            Parcel parcel,
+            String customerName,
+            String customerEmail,
+            Parcel.ParcelStatus previousStatus
+    ) {}
 
     @Transactional(readOnly = true)
     public ParcelResponse getParcel(Long parcelId) {

@@ -93,10 +93,10 @@ The JWT secret should contain enough entropy for a production deployment. The ap
 The frontend API origin is configured in [frontend/js/config.js](/E:/PROJECT/Shipora/frontend/js/config.js):
 
 ```javascript
-API_BASE_URL: 'http://localhost:1010'
+API_BASE_URL: (window.ZIP_PARCEL_API_BASE_URL || '').replace(/\/$/, '')
 ```
 
-Keep the backend origin and frontend static-server origin aligned with the CORS configuration in `SecurityConfig`.
+The default API origin is `http://localhost:1010` for local development. For a deployed frontend, set `window.ZIP_PARCEL_API_BASE_URL` to the public backend origin before `js/config.js` loads. Keep the frontend origin in the backend CORS configuration (`CORS_ALLOWED_ORIGINS`).
 
 ## Run the application
 

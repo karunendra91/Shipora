@@ -14,7 +14,7 @@
   .mobile-nav-menu.open { display: block; }
   .mobile-nav-menu .sidebar-nav { display: grid; margin: 0; }
   .mobile-nav-menu .sidebar-bottom { display: block; margin-top: 12px; }
-  .app-content { min-height: calc(100vh - 64px); margin-left: 0; padding: 30px clamp(18px, 4vw, 32px) 48px; }
+  .app-content { min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px); margin-left: 0; padding: 30px clamp(18px, 4vw, 32px) 48px; }
 }
 
 @media (max-width: 767.98px) {
@@ -35,7 +35,7 @@
   .panel-heading { align-items: flex-start; }
   .parcel-detail-grid { grid-template-columns: 1fr; gap: 9px; }
   .progress-track { margin-right: -6px; margin-left: -6px; }
-  .progress-step small { font-size: .57rem; }
+  .progress-step small { font-size: .62rem; }
   .progress-step:not(:last-child)::after { top: 13px; }
   .progress-dot { width: 27px; height: 27px; }
   .parcel-summary { flex-direction: column; }

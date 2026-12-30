@@ -1,0 +1,136 @@
+.tracking-result { display: grid; gap: 16px; min-width: 0; }
+.tracking-showcase { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .7fr); align-items: center; gap: 18px; min-height: 205px; overflow: hidden; padding: 26px; border: 1px solid #dceafe; border-radius: 16px; background: linear-gradient(120deg, #fff 0%, #f1f7ff 100%); }
+.tracking-showcase::after { position: absolute; right: -72px; bottom: -116px; width: 250px; height: 250px; border-radius: 50%; background: #dcecff; content: ''; }
+.tracking-showcase-copy, .tracking-scene { position: relative; z-index: 1; min-width: 0; }
+.tracking-status-title { margin: 0 0 6px; color: var(--shipora-navy); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.04em; }
+.tracking-status-message { max-width: 36rem; margin: 0; color: var(--shipora-muted); font-size: .98rem; line-height: 1.6; }
+.tracking-number-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 20px; color: var(--shipora-muted); font-size: .78rem; }
+.tracking-number-line strong { color: var(--shipora-ink); font-family: 'Manrope', sans-serif; font-size: .95rem; overflow-wrap: anywhere; }
+.tracking-number-line .btn { min-height: 34px; padding: .25rem .55rem; }
+.tracking-scene { display: grid; min-height: 140px; place-items: center; }
+.tracking-art { display: block; width: min(100%, 230px); height: auto; overflow: visible; }
+.art-unknown { display: grid; width: 105px; height: 105px; place-items: center; border-radius: 50%; background: #fff; color: var(--shipora-blue); font-size: 2.5rem; }
+.art-box { animation: parcel-bob 2.4s ease-in-out infinite; }
+.art-scooter { animation: courier-ride 1.4s ease-in-out infinite; }
+.art-truck { animation: truck-drive 2s ease-in-out infinite; }
+.art-delivered { animation: delivered-arrive .7s cubic-bezier(.2,.8,.2,1) both; }
+.art-cancelled { animation: cancellation-enter .45s ease-out both; }
+.art-wheel { transform-box: fill-box; transform-origin: center; animation: wheel-turn 1s linear infinite; }
+.tracking-status-delivered { border-color: #cdebd7; background: linear-gradient(120deg, #fff 0%, #f0fbf4 100%); }
+.tracking-status-delivered::after { background: #d9f4e2; }
+.tracking-status-cancelled { border-color: #f2d3d8; background: linear-gradient(120deg, #fff 0%, #fff5f6 100%); }
+.tracking-status-cancelled::after { background: #fae4e7; }
+.tracking-status-picked-up, .tracking-status-in-transit, .tracking-status-out-for-delivery { background: linear-gradient(120deg, #fff 0%, #eef6ff 100%); }
+.tracking-status-changed { animation: status-arrive .45s ease-out both; }
+.tracking-cancellation { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid #f1d0d5; border-radius: 12px; background: #fff8f8; color: #8f2734; }
+.tracking-cancellation strong { display: block; margin-bottom: 3px; }
+.tracking-cancellation p { color: #7d5057; font-size: .88rem; }
+.tracking-cancel-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 50%; background: #fee2e2; color: #b91c1c; }
+.journey-panel, .tracking-details-panel { min-width: 0; padding: 24px; }
+.tracking-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.tracking-section-heading h2 { margin: 0; color: var(--shipora-navy); font-size: 1.08rem; font-weight: 800; }
+.tracking-section-heading .eyebrow { font-size: .66rem; }
+.tracking-sync { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--shipora-muted); font-size: .75rem; }
+.tracking-sync i { color: var(--shipora-blue); }
+.delivery-journey { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: 115px; margin: 27px 0 0; padding: 0; list-style: none; }
+.journey-rail { position: absolute; z-index: 0; top: 18px; right: 10%; left: 10%; height: 4px; margin: 0; padding: 0; border-radius: 9px; background: #e5edf6; list-style: none; }
+.journey-rail-progress { display: block; width: var(--journey-progress); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60a5fa, #16a34a); transition: width .65s ease; }
+.journey-step { position: relative; z-index: 1; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 9px; text-align: center; }
+.journey-step-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 2px solid #e2e8f0; border-radius: 50%; background: #fff; color: #94a3b8; font-size: 1rem; transition: background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.journey-step.is-complete .journey-step-icon { border-color: #bfdbfe; background: #eff6ff; color: var(--shipora-blue); }
+.journey-step.is-current .journey-step-icon { border-color: var(--shipora-blue); background: var(--shipora-blue); color: #fff; box-shadow: 0 0 0 5px #dbeafe; }
+.journey-step.is-current .journey-step-label { color: var(--shipora-navy); font-weight: 800; }
+.journey-step-label { max-width: 100%; color: #8190a0; font-size: .73rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.journey-vehicle { position: absolute; z-index: 3; top: 1px; left: var(--journey-current-x); display: grid; width: 38px; height: 38px; place-items: center; transform: translateX(-50%); border: 2px solid #fff; border-radius: 50%; background: #fff; box-shadow: 0 3px 12px #173b6333; color: var(--shipora-blue); font-size: 1.12rem; transition: left .8s cubic-bezier(.2,.75,.25,1), top .8s cubic-bezier(.2,.75,.25,1); animation: vehicle-hover 1.6s ease-in-out infinite; }
+.journey-vehicle svg { width: 30px; height: 26px; }
+.journey-vehicle[aria-label="Delivered"] { color: var(--shipora-success); }
+.tracking-history { margin-top: 20px; border-top: 1px solid var(--shipora-border); padding-top: 18px; }
+.tracking-history h3 { margin-bottom: 12px; color: var(--shipora-navy); font-size: .95rem; font-weight: 800; }
+.tracking-history-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid #f0f3f6; font-size: .85rem; }
+.tracking-history-item time { color: var(--shipora-muted); }
+.tracking-refresh-error { margin-bottom: 0; }
+.eta-card-slot { min-width: 0; }
+.eta-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(270px, .95fr); align-items: center; gap: 22px; padding: 22px 24px; border: 1px solid #d8e8fb; border-radius: 15px; background: linear-gradient(120deg, #fff 0%, #f2f8ff 100%); box-shadow: 0 4px 18px rgba(23,59,99,.04); }
+.eta-status-delivered { border-color: #cdebd7; background: linear-gradient(120deg, #fff 0%, #f1fbf4 100%); }
+.eta-status-cancelled { border-color: #f1d0d5; background: linear-gradient(120deg, #fff 0%, #fff6f7 100%); }
+.eta-card-heading { display: flex; min-width: 0; align-items: center; gap: 16px; }
+.eta-vehicle { display: grid; width: 62px; height: 62px; flex: 0 0 62px; place-items: center; border: 1px solid #dceafe; border-radius: 17px; background: #fff; color: var(--shipora-blue); font-size: 1.8rem; box-shadow: 0 5px 16px #2563eb12; }
+.eta-vehicle svg { width: 48px; height: 38px; }
+.eta-vehicle-booked { animation: parcel-bob 2.4s ease-in-out infinite; }
+.eta-vehicle-picked-up, .eta-vehicle-out-for-delivery { animation: courier-ride 1.4s ease-in-out infinite; }
+.eta-vehicle-in-transit { animation: truck-drive 2s ease-in-out infinite; }
+.eta-vehicle-delivered { border-color: #cdebd7; background: #effbf3; color: #16a34a; animation: delivered-arrive .7s ease-out both; }
+.eta-vehicle-cancelled { border-color: #f1d0d5; background: #fff4f5; color: #dc2626; }
+.eta-card-copy { min-width: 0; }
+.eta-card-copy h2 { margin: 0 0 5px; color: var(--shipora-navy); font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
+.eta-card-copy p { margin: 0 0 8px; color: var(--shipora-muted); font-size: .79rem; line-height: 1.45; }
+.eta-status { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 4px 9px; background: #eaf2ff; color: var(--shipora-blue); font-size: .72rem; font-weight: 800; }
+.eta-status .bi-circle-fill { font-size: .45rem; }
+.eta-status-delivered .eta-status { background: #dcfce7; color: #15803d; }
+.eta-status-cancelled .eta-status { background: #fee2e2; color: #b91c1c; }
+.eta-card-time { display: grid; min-width: 0; gap: 13px; }
+.eta-date-time { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.eta-date-time > div { min-width: 0; }
+.eta-date-time span, .eta-countdown-label { display: block; color: var(--shipora-muted); font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.eta-date-time strong { display: block; margin-top: 3px; color: var(--shipora-ink); font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+.eta-countdown-wrap { min-width: 0; }
+.eta-countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
+.eta-countdown > div { display: grid; min-width: 0; justify-items: center; gap: 1px; border: 1px solid #dceafe; border-radius: 9px; padding: 6px 3px; background: rgba(255,255,255,.82); }
+.eta-countdown strong { color: var(--shipora-navy); font-family: 'Manrope', sans-serif; font-size: 1.15rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.eta-countdown span { color: var(--shipora-muted); font-size: .61rem; font-weight: 700; }
+.eta-delay, .eta-outcome { margin: 0; color: var(--shipora-muted); font-size: .8rem; line-height: 1.5; }
+.eta-delay:not([hidden]) { color: #a16207; }
+.eta-outcome { display: flex; align-items: center; gap: 7px; }
+.eta-outcome-delivered { color: #15803d; font-weight: 700; }
+.eta-outcome-cancelled { color: #b91c1c; }
+.delivery-confetti { position: absolute; z-index: 2; inset: 10px 0 auto; height: 105px; pointer-events: none; }
+.delivery-confetti i { position: absolute; top: 15px; left: 50%; width: 7px; height: 10px; border-radius: 2px; background: #f59e0b; animation: confetti-pop 1s ease-out both; }
+.delivery-confetti i:nth-child(2) { --confetti-x: -58px; --confetti-y: 40px; background: #2563eb; animation-delay: .05s; }
+.delivery-confetti i:nth-child(3) { --confetti-x: -40px; --confetti-y: -12px; background: #16a34a; animation-delay: .1s; }
+.delivery-confetti i:nth-child(4) { --confetti-x: 45px; --confetti-y: 35px; background: #ef6b35; animation-delay: .08s; }
+.delivery-confetti i:nth-child(5) { --confetti-x: 61px; --confetti-y: -7px; background: #7c3aed; animation-delay: .12s; }
+.delivery-confetti i:nth-child(6) { --confetti-x: -70px; --confetti-y: 0px; background: #f59e0b; animation-delay: .16s; }
+.delivery-confetti i:nth-child(7) { --confetti-x: 12px; --confetti-y: 50px; background: #2563eb; animation-delay: .2s; }
+.delivery-confetti i:nth-child(1) { --confetti-x: 0px; --confetti-y: 28px; }
+
+@keyframes parcel-bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-7px); } }
+@keyframes courier-ride { 0%, 100% { transform: translate(0, 1px) rotate(0); } 50% { transform: translate(3px, -2px) rotate(-1deg); } }
+@keyframes truck-drive { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(4px); } }
+@keyframes delivered-arrive { from { opacity: 0; transform: translate(16px, -4px) scale(.92); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
+@keyframes cancellation-enter { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes status-arrive { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes vehicle-hover { 0%, 100% { margin-top: 0; } 50% { margin-top: -3px; } }
+@keyframes wheel-turn { to { transform: rotate(360deg); } }
+@keyframes confetti-pop { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--confetti-x), var(--confetti-y)) rotate(240deg); } }
+
+@media (max-width: 575.98px) {
+  .tracking-showcase { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 20px; }
+  .tracking-scene { min-height: 120px; }
+  .tracking-art { width: min(100%, 205px); }
+  .eta-card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px; }
+  .eta-card-heading { align-items: flex-start; gap: 12px; }
+  .eta-vehicle { width: 52px; height: 52px; flex-basis: 52px; border-radius: 14px; font-size: 1.55rem; }
+  .eta-vehicle svg { width: 42px; height: 34px; }
+  .eta-card-copy h2 { font-size: 1.08rem; }
+  .eta-card-time { padding-left: 0; }
+  .eta-countdown { gap: 5px; }
+  .eta-countdown strong { font-size: 1.05rem; }
+  .eta-countdown span { font-size: .58rem; }
+  .journey-panel, .tracking-details-panel { padding: 18px; }
+  .tracking-section-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .delivery-journey { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; margin-top: 18px; padding: 0 0 0 52px; }
+  .journey-rail { top: 18px; right: auto; bottom: auto; left: 17px; width: 4px; height: 288px; }
+  .journey-rail-progress { width: 100%; height: var(--journey-progress-height); transition: height .65s ease; }
+  .journey-step { height: 72px; flex-direction: row; align-items: flex-start; gap: 13px; text-align: left; }
+  .journey-step-icon { width: 38px; height: 38px; flex: 0 0 38px; }
+  .journey-step-label { padding-top: 11px; font-size: .82rem; }
+  .journey-vehicle { top: var(--journey-current-y); left: 19px; }
+  .tracking-number-line { gap: 8px; }
+  .tracking-history-item { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking-art, .art-wheel, .journey-vehicle, .delivery-confetti i, .eta-vehicle { animation: none !important; }
+  .journey-vehicle, .journey-rail-progress, .journey-step-icon { transition: none !important; }
+  .tracking-status-changed { animation: none !important; }
+}

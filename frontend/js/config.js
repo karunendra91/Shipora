@@ -1,6 +1,6 @@
-/* Edit API_BASE_URL when the Spring Boot backend runs on another host or port. */
+/* Set window.ZIP_PARCEL_API_BASE_URL before this script loads to point a deployment at the public backend origin. */
 window.ZipParcelConfig = Object.freeze({
-  API_BASE_URL: 'http://localhost:1010',
+  API_BASE_URL: (window.ZIP_PARCEL_API_BASE_URL || 'http://localhost:1010').replace(/\/$/, ''),
   API_TIMEOUT_MS: 15000,
   TOKEN_STORAGE_KEY: 'zipparcel.jwt',
   USER_STORAGE_KEY: 'zipparcel.user',

@@ -39,6 +39,8 @@ The access token from `accessToken` is stored in `sessionStorage` and attached a
 - Agents: `GET/POST /api/admin/agents`, `PATCH /api/admin/agents/{id}`, `GET /api/admin/agents/{id}/parcels`
 - Assignment: `PUT /api/admin/parcels/{parcelId}/assignment`
 
+The customer tracking pages poll the existing parcel lookup every 10 seconds while visible. Their approximate delivery countdown is calculated from `createdAt`, `updatedAt`, and the current status in `js/parcel.js`; the configurable hour estimates are not guaranteed delivery times.
+
 Pages:
 
 - Public landing and login/registration: `index.html`, `login.html`, `register.html`

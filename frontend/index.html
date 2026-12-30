@@ -2,30 +2,140 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shipora | Parcel delivery, made clear</title>
+  <title>Shipora | Smart Parcel Booking and Delivery</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
-    <div class="container"><a class="navbar-brand brand" href="index.html"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span>Shipora</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#public-nav" aria-controls="public-nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-      <div id="public-nav" class="collapse navbar-collapse"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2"><a class="nav-link" href="#services">Services</a><a class="nav-link" href="#how-it-works">How it works</a><a class="nav-link" href="tracking.html">Track parcel</a><a class="btn btn-light ms-lg-2" href="login.html">Sign in</a><a class="btn btn-primary" href="register.html">Create account</a></div></div>
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top py-3" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html" aria-label="Shipora home"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span>Shipora</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#public-nav" aria-controls="public-nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div id="public-nav" class="collapse navbar-collapse">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <a class="nav-link active" href="index.html">Home</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#how-it-works">How It Works</a>
+          <a class="nav-link" href="tracking.html">Track Parcel</a>
+          <a class="nav-link" href="#about">About Us</a>
+          <a class="nav-link" href="#contact">Contact Us</a>
+          <a class="btn btn-light ms-lg-2" href="login.html">Login</a>
+          <a class="btn btn-primary" href="register.html">Get Started</a>
+        </div>
+      </div>
     </div>
   </nav>
   <main>
-    <section class="py-5" style="background:linear-gradient(135deg,#f8fafb,#fff0e9)">
-      <div class="container py-lg-5"><div class="row align-items-center g-5"><div class="col-lg-7"><span class="eyebrow">DELIVERY, MADE CLEAR</span><h1 class="display-4 fw-bold mb-3" style="letter-spacing:-.05em">Move every parcel with confidence.</h1><p class="lead text-secondary mb-4">Book deliveries, follow every milestone, and manage the final mile from one professional workspace.</p><form id="hero-track" class="panel d-flex gap-2 p-2"><label class="visually-hidden" for="hero-tracking">Tracking number</label><input id="hero-tracking" class="form-control border-0" placeholder="Enter tracking number" required><button class="btn btn-primary px-4" type="submit">Track</button></form></div><div class="col-lg-5"><div class="panel p-4"><div class="parcel-summary"><div><span class="eyebrow mb-0">LIVE STATUS</span><div class="tracking-number">SHI-482910</div></div><span class="status-badge status-in_transit">In transit</span></div><div class="progress-track mt-4"><div class="progress-step complete"><span class="progress-dot"><i class="bi bi-check-lg"></i></span><small>Booked</small></div><div class="progress-step complete"><span class="progress-dot"><i class="bi bi-check-lg"></i></span><small>Picked up</small></div><div class="progress-step current"><span class="progress-dot">3</span><small>In transit</small></div><div class="progress-step"><span class="progress-dot">4</span><small>Out for delivery</small></div><div class="progress-step"><span class="progress-dot">5</span><small>Delivered</small></div></div></div></div></div></div>
+    <section class="hero-section">
+      <div class="container py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="eyebrow">SMART DELIVERY MANAGEMENT</span>
+            <h1 class="hero-title">Move Every Parcel with Confidence.</h1>
+            <p class="hero-copy">Book shipments, track deliveries, and manage your parcels with a smarter and simpler delivery experience.</p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a class="btn btn-primary px-4" href="create-parcel.html"><i class="bi bi-box-seam me-2"></i>Book a Parcel</a>
+              <a class="btn btn-light px-4" href="tracking.html"><i class="bi bi-geo-alt me-2"></i>Track Shipment</a>
+            </div>
+            <div class="hero-highlights" aria-label="Shipora highlights">
+              <span><i class="bi bi-check-circle-fill"></i> Simple booking</span>
+              <span><i class="bi bi-check-circle-fill"></i> Live status</span>
+              <span><i class="bi bi-check-circle-fill"></i> Role-based access</span>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <div class="hero-visual-header"><span>Shipment overview</span><span class="status-badge status-in_transit">In transit</span></div>
+              <div class="route-card">
+                <div class="route-node"><span class="route-icon"><i class="bi bi-box-seam-fill"></i></span><div><small>Pickup</small><strong>Parcel booked</strong></div></div>
+                <div class="route-path"><span></span></div>
+                <div class="route-node"><span class="route-icon route-icon-blue"><i class="bi bi-truck"></i></span><div><small>Current status</small><strong>Moving to destination</strong></div></div>
+                <div class="route-path"><span></span></div>
+                <div class="route-node"><span class="route-icon route-icon-green"><i class="bi bi-house-door-fill"></i></span><div><small>Delivery</small><strong>Recipient address</strong></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section id="services" class="container py-5"><div class="text-center mb-4"><span class="eyebrow">SERVICES</span><h2 class="fw-bold">Delivery built around real needs</h2></div><div class="row g-4"><div class="col-md-4"><article class="panel h-100"><span class="section-icon mb-3"><i class="bi bi-box-seam"></i></span><h3 class="h5">Parcel booking</h3><p class="text-secondary mb-0">Submit sender, recipient, address, and weight details in one guided form.</p></article></div><div class="col-md-4"><article class="panel h-100"><span class="section-icon mb-3"><i class="bi bi-geo-alt"></i></span><h3 class="h5">Live tracking</h3><p class="text-secondary mb-0">Use a tracking number to view the current status returned by Shipora.</p></article></div><div class="col-md-4"><article class="panel h-100"><span class="section-icon mb-3"><i class="bi bi-shield-check"></i></span><h3 class="h5">Role-based operations</h3><p class="text-secondary mb-0">Dedicated experiences for customers, administrators, and delivery agents.</p></article></div></div></section>
-    <section id="how-it-works" class="py-5" style="background:#fff"><div class="container"><div class="row g-4 text-center"><div class="col-md-4"><strong class="display-6 text-primary">01</strong><h3 class="h5 mt-2">Create a booking</h3><p class="text-secondary">Add the parcel and recipient details.</p></div><div class="col-md-4"><strong class="display-6 text-primary">02</strong><h3 class="h5 mt-2">We assign the route</h3><p class="text-secondary">Administrators assign an active agent.</p></div><div class="col-md-4"><strong class="display-6 text-primary">03</strong><h3 class="h5 mt-2">Track progress</h3><p class="text-secondary">Follow each valid delivery milestone.</p></div></div></div></section>
+    <section class="quick-track-section">
+      <div class="container">
+        <div class="quick-track panel">
+          <div><span class="eyebrow mb-2">QUICK TRACKING</span><h2>Where is my parcel?</h2></div>
+          <form id="hero-track" class="quick-track-form" novalidate>
+            <label class="visually-hidden" for="hero-tracking">Tracking number</label>
+            <input id="hero-tracking" class="form-control" placeholder="Enter tracking number" required>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search me-2"></i>Track Now</button>
+          </form>
+          <div id="hero-track-alert" class="col-12"></div>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="section-space">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">SERVICES</span><h2>Everything you need to move parcels</h2><p>Connected tools for customers, delivery agents, and administrators.</p></div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4"><article class="service-card"><span class="section-icon"><i class="bi bi-box-seam"></i></span><h3>Parcel Booking</h3><p>Submit sender, recipient, address, and parcel weight details in one form.</p></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><span class="section-icon"><i class="bi bi-geo-alt"></i></span><h3>Live Shipment Tracking</h3><p>Look up a tracking number and view the current status and delivery information.</p></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><span class="section-icon"><i class="bi bi-truck"></i></span><h3>Delivery Management</h3><p>Agents can review assigned parcels and advance valid delivery statuses.</p></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><span class="section-icon"><i class="bi bi-grid-1x2"></i></span><h3>Customer Dashboard</h3><p>View parcel totals, recent bookings, and shipment progress in one place.</p></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><span class="section-icon"><i class="bi bi-person-badge"></i></span><h3>Agent Operations</h3><p>Delivery agents have a focused workspace for their assigned shipments.</p></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><span class="section-icon"><i class="bi bi-clock-history"></i></span><h3>Shipment History</h3><p>Keep existing parcel records accessible through your customer account.</p></article></div>
+        </div>
+      </div>
+    </section>
+    <section id="how-it-works" class="section-space section-light">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>Four simple steps</h2></div>
+        <div class="steps-grid">
+          <article><span>01</span><i class="bi bi-person-plus"></i><h3>Create an Account</h3><p>Register as a customer to start booking parcels.</p></article>
+          <article><span>02</span><i class="bi bi-box-seam"></i><h3>Book Your Parcel</h3><p>Add pickup, delivery, and parcel details.</p></article>
+          <article><span>03</span><i class="bi bi-geo-alt"></i><h3>Track Your Shipment</h3><p>Use your tracking number to check the latest status.</p></article>
+          <article><span>04</span><i class="bi bi-house-check"></i><h3>Receive Your Delivery</h3><p>Follow progress until the parcel is delivered.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="section-space">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5"><div class="benefit-panel"><i class="bi bi-shield-check"></i><strong>One workspace.<br>Clearer parcel operations.</strong></div></div>
+          <div class="col-lg-7">
+            <span class="eyebrow">WHY CHOOSE SHIPORA</span><h2 class="mb-4">A practical platform for everyday parcel management</h2>
+            <div class="benefit-grid"><div><i class="bi bi-check2-circle"></i><span><strong>Easy parcel booking</strong><small>Guided sender and recipient fields</small></span></div><div><i class="bi bi-check2-circle"></i><span><strong>Transparent tracking</strong><small>Status updates from the backend</small></span></div><div><i class="bi bi-check2-circle"></i><span><strong>Centralized management</strong><small>Bookings and assignments in one system</small></span></div><div><i class="bi bi-check2-circle"></i><span><strong>Role-based access</strong><small>Customer, agent, and admin workspaces</small></span></div><div><i class="bi bi-check2-circle"></i><span><strong>Responsive experience</strong><small>Usable across desktop and mobile</small></span></div><div><i class="bi bi-check2-circle"></i><span><strong>Shipment history</strong><small>Convenient access to your parcel records</small></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="shipora-faq" class="section-space section-light">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span><h2>Useful answers before you start</h2></div>
+        <div class="accordion faq-accordion" id="shipora-faq">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true">How do I track a parcel?</button></h3><div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#shipora-faq"><div class="accordion-body">Enter the tracking number on the tracking page. You may need to sign in when viewing protected parcel records.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2">Who can create a booking?</button></h3><div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#shipora-faq"><div class="accordion-body">Customers and administrators can use the parcel booking API. Sign in before creating a booking.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3">Can I choose a delivery agent?</button></h3><div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#shipora-faq"><div class="accordion-body">Parcel assignment is managed by administrators from the admin operations workspace.</div></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="cta-section"><div class="container"><div class="cta-card"><div><span class="eyebrow">READY TO GET STARTED</span><h2>Send parcels with a clearer process.</h2><p>Create an account or track an existing shipment.</p></div><div class="d-flex flex-wrap gap-3"><a class="btn btn-warning" href="register.html">Create Account</a><a class="btn btn-outline-light" href="tracking.html">Track Parcel</a></div></div></div></section>
   </main>
-  <footer class="border-top py-4"><div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 text-secondary small"><span>© <span data-year></span> Shipora</span><a href="login.html">Account access</a></div></footer>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand brand-light mb-3" href="index.html"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span>Shipora</a><p>Smart Parcel Booking and Delivery Management.</p></div>
+        <div><h2>Quick Links</h2><a href="index.html">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#how-it-works">How It Works</a><a href="#contact">Contact Us</a><a href="tracking.html">Track Parcel</a></div>
+        <div><h2>Customer Services</h2><a href="tracking.html">Tracking Guide</a><a href="create-parcel.html">Booking Guide</a><a href="#shipora-faq">Frequently Asked Questions</a><a href="#contact">Support</a></div>
+        <div><h2>Account</h2><a href="login.html">Login</a><a href="register.html">Register</a><a href="dashboard.html">Customer Dashboard</a><a href="dashboard.html">My Bookings</a><a href="dashboard.html">Shipment History</a></div>
+        <div><h2>Contact</h2><p>Use Shipora’s <a href="#contact">Contact Us</a> section for assistance.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> Shipora</span><span>Parcel booking and delivery management</span></div>
+    </div>
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/config.js"></script><script src="js/utils.js"></script><script src="js/api.js"></script>
   <script>
-    document.getElementById('hero-track').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hero-tracking').value.trim();if(v)location.href='tracking.html?tracking='+encodeURIComponent(v);});
+    document.getElementById('hero-track').addEventListener('submit',function(e){e.preventDefault();var input=document.getElementById('hero-tracking');var v=input.value.trim();var alert=document.getElementById('hero-track-alert');if(!v){input.classList.add('is-invalid');alert.innerHTML='<div class="alert alert-danger mb-0 mt-2" role="alert">Enter a tracking number to continue.</div>';input.focus();return;}input.classList.remove('is-invalid');alert.innerHTML='<div class="text-secondary small mt-2"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Opening tracking details...</div>';location.href='tracking.html?tracking='+encodeURIComponent(v);});
     document.querySelectorAll('#public-nav a').forEach(function(link){link.addEventListener('click',function(){if(window.matchMedia('(max-width: 991.98px)').matches){bootstrap.Collapse.getOrCreateInstance(document.getElementById('public-nav')).hide();}});});
   </script>
 </body></html>

@@ -57,6 +57,24 @@
     try {
       const response = await ZipParcelApi.allParcels(0);
       const bookings = unwrapList(response);
+      const statsTarget = document.getElementById('admin-stats');
+      if (statsTarget) {
+        const counts = { total: bookings.length, pending: 0, transit: 0, delivered: 0 };
+        bookings.forEach(function (booking) {
+          const status = String(booking.status || '').toUpperCase();
+          if (status === 'BOOKED' || status === 'PICKED_UP') counts.pending += 1;
+          if (['IN_TRANSIT', 'OUT_FOR_DELIVERY'].includes(status)) counts.transit += 1;
+          if (status === 'DELIVERED') counts.delivered += 1;
+        });
+        statsTarget.innerHTML = [
+          ['Total parcels', counts.total, 'bi-box-seam'],
+          ['Pending deliveries', counts.pending, 'bi-hourglass-split'],
+          ['In transit', counts.transit, 'bi-truck'],
+          ['Completed', counts.delivered, 'bi-house-check']
+        ].map(function (stat) {
+          return '<article class="stat-card"><div class="stat-top"><span>' + stat[0] + '</span><span class="stat-icon"><i class="bi ' + stat[2] + '"></i></span></div><strong>' + stat[1] + '</strong></article>';
+        }).join('');
+      }
       if (!bookings.length) {
         ZipParcelUtils.showEmpty(target, 'No parcels found', 'Bookings will appear here after customers create them.');
         return;
